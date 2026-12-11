@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Clock, MapPin } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CAFE_INFO, HERO_SLIDES } from '../data/cafeData';
-import { ClipReveal, TiltCard } from './MotionPrimitives';
+import { AmbientRibbons } from './AmbientRibbons';
+import { Card3DReveal, KineticHeading, TiltCard } from './MotionPrimitives';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SLIDE_INTERVAL_MS = 4500;
@@ -26,14 +27,16 @@ export function HeroSection() {
       id="home"
       className="relative overflow-hidden bg-[#FBF9F4] pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      <AmbientRibbons variant="light" className="opacity-70" />
+
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left Column */}
         <div className="lg:col-span-6">
           <motion.div
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: EASE }}
-            className="inline-flex items-center gap-2 rounded-full border border-[#EFE3D6] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5A3828]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#EFE3D6] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5A3828] shadow-[0_2px_10px_rgba(66,41,31,0.03)]"
           >
             <span
               className="h-1.5 w-1.5 rounded-full bg-[#5A3828]"
@@ -42,19 +45,17 @@ export function HeroSection() {
             <span>Your neighbourhood coffee escape</span>
           </motion.div>
 
-          <motion.h1
-            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
+          <KineticHeading
+            as="h1"
+            text="Your Daily Dose of Coffee & Happiness"
+            delay={0.05}
             className="mt-6 font-editorial text-4xl leading-[1.12] font-semibold tracking-tight text-[#42291F] sm:text-5xl lg:text-[3.35rem]"
-          >
-            Your Daily Dose of Coffee &amp; Happiness
-          </motion.h1>
+          />
 
           <motion.p
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.16, ease: EASE }}
+            transition={{ duration: 0.65, delay: 0.25, ease: EASE }}
             className="mt-5 max-w-lg text-base leading-relaxed text-[#947965] sm:text-[17px]"
           >
             Slow mornings, familiar faces and coffee made with care. Find your
@@ -64,12 +65,12 @@ export function HeroSection() {
           <motion.div
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.24, ease: EASE }}
+            transition={{ duration: 0.65, delay: 0.34, ease: EASE }}
             className="mt-8 flex flex-wrap items-center gap-3.5"
           >
             <a
               href="#menu"
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#5A3828] px-6 py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#42291F]"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#5A3828] px-6 py-3 text-sm font-medium text-white shadow-[0_8px_20px_rgba(90,56,40,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#42291F]"
             >
               <span>Explore Our Menu</span>
               <ArrowRight
@@ -89,7 +90,7 @@ export function HeroSection() {
           <motion.div
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.32, ease: EASE }}
+            transition={{ duration: 0.65, delay: 0.42, ease: EASE }}
             className="mt-10 grid max-w-md grid-cols-1 gap-4 border-t border-[#EFE3D6] pt-6 sm:grid-cols-2"
           >
             <div className="flex items-start gap-3">
@@ -118,11 +119,24 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right Column: 3D-Tilting 5-Photo Auto-Transitioning Café Showcase */}
+        {/* Right Column: 3D Stacked Deck + 6-Photo Auto-Transitioning Showcase */}
         <div className="relative lg:col-span-6">
-          <ClipReveal delay={0.1}>
-            <TiltCard maxTilt={4.5} className="rounded-3xl">
-              <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-3xl bg-[#EFE3D6] shadow-[0_22px_54px_rgba(66,41,31,0.1)]">
+          <Card3DReveal delay={0.12} angle={-18}>
+            <TiltCard maxTilt={5.5} className="rounded-3xl">
+              {/* Subtle 3D Layered Deck Backing */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 translate-x-3 translate-y-3 rotate-2 rounded-3xl bg-[#EFE3D6]/85 transition-transform duration-500"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-20 -translate-x-2 translate-y-5 -rotate-2 rounded-3xl bg-[#F8F0E7] shadow-sm"
+              />
+
+              <div
+                style={{ perspective: 1200 }}
+                className="relative aspect-[4/4.2] w-full overflow-hidden rounded-3xl bg-[#EFE3D6] shadow-[0_24px_60px_rgba(66,41,31,0.14)]"
+              >
                 <AnimatePresence mode="sync">
                   <motion.img
                     key={currentSlide.id}
@@ -131,13 +145,18 @@ export function HeroSection() {
                     initial={
                       shouldReduceMotion
                         ? { opacity: 1 }
-                        : { opacity: 0, scale: 1.06 }
+                        : { opacity: 0, scale: 1.07, rotateY: 8 }
                     }
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
+                    animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.98, rotateY: -6 }
+                    }
                     transition={{
                       opacity: { duration: 0.85, ease: EASE },
                       scale: { duration: 4.8, ease: 'easeOut' },
+                      rotateY: { duration: 0.9, ease: EASE },
                     }}
                     className="absolute inset-0 h-full w-full object-cover"
                     style={{
@@ -148,7 +167,6 @@ export function HeroSection() {
                   />
                 </AnimatePresence>
 
-                {/* Subtle bottom vignette for legibility */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#42291F]/45 to-transparent"
@@ -160,12 +178,12 @@ export function HeroSection() {
                 style={
                   shouldReduceMotion
                     ? undefined
-                    : { transform: 'translateZ(28px)' }
+                    : { transform: 'translateZ(36px)' }
                 }
                 animate={
                   shouldReduceMotion
                     ? undefined
-                    : { y: [0, -4, 0] }
+                    : { y: [0, -5, 0] }
                 }
                 transition={
                   shouldReduceMotion
@@ -177,7 +195,7 @@ export function HeroSection() {
                         ease: 'easeInOut',
                       }
                 }
-                className="relative z-30 mx-4 -mt-12 rounded-2xl border border-[#EFE3D6] bg-white px-5 py-4 shadow-[0_16px_38px_rgba(66,41,31,0.12)] sm:mx-0 sm:mt-0 sm:max-w-[275px] lg:absolute lg:-bottom-5 lg:left-6"
+                className="relative z-30 mx-4 -mt-12 rounded-2xl border border-[#EFE3D6] bg-white px-5 py-4 shadow-[0_18px_42px_rgba(66,41,31,0.14)] sm:mx-0 sm:mt-0 sm:max-w-[275px] lg:absolute lg:-bottom-5 lg:left-6"
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -197,7 +215,7 @@ export function HeroSection() {
                 </AnimatePresence>
               </motion.div>
             </TiltCard>
-          </ClipReveal>
+          </Card3DReveal>
         </div>
       </div>
     </section>

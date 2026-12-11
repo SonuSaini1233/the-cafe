@@ -53,12 +53,115 @@ export function FadeUpReveal({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
+      viewport={{ once: true, amount: 0.16 }}
       transition={{ duration: 0.65, delay, ease: EASE_EDITORIAL }}
       className={className}
     >
       {children}
     </motion.div>
+  );
+}
+
+interface Card3DRevealProps {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+  angle?: number;
+}
+
+/**
+ * Dramatic 3D card swing-in entrance inspired by editorial showcase motion:
+ * rotates smoothly along Y and X axes in perspective space as it enters view.
+ */
+export function Card3DReveal({
+  children,
+  delay = 0,
+  className = '',
+  angle = 28,
+}: Card3DRevealProps) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div style={{ perspective: 1200 }} className={className}>
+      <motion.div
+        initial={{
+          opacity: 0,
+          rotateY: angle,
+          rotateX: 8,
+          y: 28,
+          scale: 0.92,
+        }}
+        whileInView={{
+          opacity: 1,
+          rotateY: 0,
+          rotateX: 0,
+          y: 0,
+          scale: 1,
+        }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: 0.85,
+          delay,
+          ease: EASE_EDITORIAL,
+        }}
+        style={{ transformStyle: 'preserve-3d' }}
+        className="h-full"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+interface KineticHeadingProps {
+  text: string;
+  as?: 'h1' | 'h2' | 'h3';
+  className?: string;
+  delay?: number;
+}
+
+/**
+ * Word-by-word masked editorial heading reveal.
+ */
+export function KineticHeading({
+  text,
+  as = 'h2',
+  className = '',
+  delay = 0,
+}: KineticHeadingProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const words = text.split(' ');
+  const Tag = as;
+
+  if (shouldReduceMotion) {
+    return <Tag className={className}>{text}</Tag>;
+  }
+
+  return (
+    <Tag className={className}>
+      {words.map((word, idx) => (
+        <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-bottom">
+          <motion.span
+            className="inline-block"
+            initial={{ y: '105%', opacity: 0 }}
+            whileInView={{ y: '0%', opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{
+              duration: 0.6,
+              delay: delay + idx * 0.045,
+              ease: EASE_EDITORIAL,
+            }}
+          >
+            {word}
+            {idx < words.length - 1 ? '\u00A0' : ''}
+          </motion.span>
+        </span>
+      ))}
+    </Tag>
   );
 }
 
@@ -134,7 +237,7 @@ interface TiltCardProps {
 export function TiltCard({
   children,
   className = '',
-  maxTilt = 5,
+  maxTilt = 6,
   glare = true,
 }: TiltCardProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -188,7 +291,7 @@ export function TiltCard({
           className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-300"
           style={{
             opacity: glarePos.active ? 1 : 0,
-            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 60%)`,
+            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 60%)`,
           }}
         />
       )}

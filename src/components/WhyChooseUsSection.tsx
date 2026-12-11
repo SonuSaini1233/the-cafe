@@ -1,5 +1,5 @@
 import { Armchair, Coffee, HeartHandshake, Sparkles } from 'lucide-react';
-import { FadeUpReveal } from './MotionPrimitives';
+import { Card3DReveal, KineticHeading } from './MotionPrimitives';
 
 const FEATURES = [
   {
@@ -32,24 +32,25 @@ export function WhyChooseUsSection() {
   return (
     <section className="bg-[#FBF9F4] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <FadeUpReveal className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-semibold tracking-[0.18em] text-[#947965] uppercase">
             Our promise to you
           </p>
-          <h2 className="mt-2.5 font-editorial text-3xl font-semibold text-[#42291F] sm:text-4xl">
-            A good café is more than the coffee.
-          </h2>
+          <KineticHeading
+            text="A good café is more than the coffee."
+            className="mt-2.5 font-editorial text-3xl font-semibold text-[#42291F] sm:text-4xl"
+          />
           <p className="mt-3 text-sm leading-relaxed text-[#947965] sm:text-base">
             It&apos;s the little details that make you want to stay for one more
             cup.
           </p>
-        </FadeUpReveal>
+        </div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <FadeUpReveal key={feature.title} delay={0.07 * index}>
+              <Card3DReveal key={feature.title} delay={0.07 * index} angle={18}>
                 <div className="border-t border-[#EFE3D6] pt-6">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F8F0E7] text-[#5A3828]">
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -61,7 +62,7 @@ export function WhyChooseUsSection() {
                     {feature.description}
                   </p>
                 </div>
-              </FadeUpReveal>
+              </Card3DReveal>
             );
           })}
         </div>
