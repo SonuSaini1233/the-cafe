@@ -5,7 +5,7 @@ import {
   ChevronRight,
   Coffee,
   Leaf,
-  MessageCircle,
+  ShoppingBag,
 } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
@@ -15,6 +15,7 @@ import {
   type MenuCategory,
 } from '../data/cafeData';
 import { AmbientRibbons } from './AmbientRibbons';
+import { AmbientVideoBackdrop } from './AmbientVideoBackdrop';
 import { FadeUpReveal, KineticHeading, TiltCard } from './MotionPrimitives';
 
 const EASE_FLIP: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -41,20 +42,21 @@ export function MenuSection() {
       id="menu"
       className="relative overflow-hidden bg-[#FBF9F4] py-20 sm:py-24 lg:py-28"
     >
+      <AmbientVideoBackdrop variant="light" startIndex={1} />
       <AmbientRibbons variant="light" className="opacity-70" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header Row */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#EFE3D6]/80 bg-[#FBF9F4]/88 p-5 backdrop-blur-xs sm:flex-row sm:items-end sm:p-6">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.18em] text-[#947965] uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-[#5A3828] uppercase">
               A little something good
             </p>
             <KineticHeading
               text="Made fresh, enjoyed slowly."
-              className="mt-2.5 font-editorial text-3xl font-semibold text-[#42291F] sm:text-4xl"
+              className="mt-2 font-editorial text-3xl font-semibold text-[#42291F] sm:text-4xl"
             />
-            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#947965] sm:text-base">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#5A3828] sm:text-base">
               Coffee, comfort food and a little something special for your
               favourites.
             </p>
@@ -63,7 +65,7 @@ export function MenuSection() {
           <FadeUpReveal delay={0.1}>
             <a
               href="#reserve"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#5A3828] transition-colors hover:text-[#42291F]"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#42291F] transition-colors hover:text-[#5A3828]"
             >
               <span>Save yourself a seat</span>
               <ArrowRight
@@ -143,7 +145,7 @@ export function MenuSection() {
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item, index) => {
               const enquiryUrl = `https://wa.me/919512040990?text=${encodeURIComponent(
-                `Hello ${CAFE_INFO.name}, I would like to enquire about ${item.name}.`,
+                `Hello ${CAFE_INFO.name}, I would like to order ${item.name} (${item.priceLabel}).`,
               )}`;
 
               return (
@@ -158,10 +160,12 @@ export function MenuSection() {
                         ? { opacity: 1 }
                         : {
                             opacity: 0,
-                            rotateY: 165,
-                            rotateX: 8,
-                            z: -220,
-                            scale: 0.72,
+                            x: index % 2 === 0 ? -150 : 150,
+                            y: 56,
+                            rotateY: index % 2 === 0 ? 165 : -165,
+                            rotateX: 10,
+                            z: -260,
+                            scale: 0.65,
                           }
                     }
                     whileInView={
@@ -169,6 +173,8 @@ export function MenuSection() {
                         ? undefined
                         : {
                             opacity: 1,
+                            x: 0,
+                            y: 0,
                             rotateY: 0,
                             rotateX: 0,
                             z: 0,
@@ -180,15 +186,16 @@ export function MenuSection() {
                         ? { opacity: 0 }
                         : {
                             opacity: 0,
+                            x: -90,
                             rotateY: -120,
                             z: -160,
-                            scale: 0.8,
+                            scale: 0.78,
                           }
                     }
-                    viewport={{ once: true, amount: 0.15 }}
+                    viewport={{ once: true, amount: 0.12 }}
                     transition={{
-                      duration: 1.0,
-                      delay: index * 0.11,
+                      duration: 1.05,
+                      delay: index * 0.12,
                       ease: EASE_FLIP,
                     }}
                     style={{ transformStyle: 'preserve-3d' }}
@@ -245,17 +252,17 @@ export function MenuSection() {
                                   {item.name}
                                 </h3>
                               </div>
-                              <span className="shrink-0 text-xs font-medium text-[#947965]">
+                              <span className="shrink-0 rounded-lg bg-[#F8F0E7] px-2.5 py-1 text-sm font-bold text-[#42291F]">
                                 {item.priceLabel}
                               </span>
                             </div>
 
-                            <p className="mt-2 flex-1 text-xs leading-relaxed text-[#947965] sm:text-sm">
+                            <p className="mt-2 flex-1 text-xs leading-relaxed text-[#5A3828]/85 sm:text-sm">
                               {item.description}
                             </p>
 
                             <div className="mt-4 flex items-center justify-between border-t border-[#EFE3D6]/70 pt-3">
-                              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#947965]">
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#5A3828]">
                                 <Leaf
                                   className="h-3.5 w-3.5 text-[#5A3828]"
                                   aria-hidden="true"
@@ -267,13 +274,13 @@ export function MenuSection() {
                                 href={enquiryUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#5A3828] px-3.5 py-1.5 text-xs font-medium text-white transition-all duration-200 hover:bg-[#42291F]"
+                                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#5A3828] px-3.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#42291F]"
                               >
-                                <MessageCircle
+                                <ShoppingBag
                                   className="h-3.5 w-3.5"
                                   aria-hidden="true"
                                 />
-                                <span>Enquire</span>
+                                <span>Order Now</span>
                               </a>
                             </div>
                           </div>
@@ -288,10 +295,10 @@ export function MenuSection() {
         </div>
 
         {/* Transparent Editable Sample Note */}
-        <p className="mt-4 text-xs text-[#947965]">
-          Sample menu highlights shown above ({CAFE_INFO.averageCost}). Exact
-          itemized pricing and seasonal specials are available in-café or via
-          WhatsApp enquiry.
+        <p className="mt-4 inline-block rounded-lg bg-[#FBF9F4]/85 px-3 py-1.5 text-xs font-medium text-[#5A3828]">
+          All prices shown in INR (inclusive of café preparation;{' '}
+          {CAFE_INFO.averageCost}). Tap Order Now to place a quick WhatsApp
+          order.
         </p>
       </div>
     </section>

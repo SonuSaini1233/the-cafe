@@ -78,7 +78,8 @@ export function Card3DReveal({
   delay = 0,
   className = '',
   angle = 28,
-}: Card3DRevealProps) {
+  offsetX = 0,
+}: Card3DRevealProps & { offsetX?: number }) {
   const shouldReduceMotion = useReducedMotion();
 
   if (shouldReduceMotion) {
@@ -90,13 +91,15 @@ export function Card3DReveal({
       <motion.div
         initial={{
           opacity: 0,
+          x: offsetX,
           rotateY: angle,
           rotateX: 8,
-          y: 28,
-          scale: 0.92,
+          y: 36,
+          scale: 0.86,
         }}
         whileInView={{
           opacity: 1,
+          x: 0,
           rotateY: 0,
           rotateX: 0,
           y: 0,
@@ -104,7 +107,7 @@ export function Card3DReveal({
         }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{
-          duration: 0.85,
+          duration: 0.95,
           delay,
           ease: EASE_EDITORIAL,
         }}

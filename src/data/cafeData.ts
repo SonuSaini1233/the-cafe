@@ -101,8 +101,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'fika-actual-1',
     image:
-      'https://lh3.googleusercontent.com/B44pEgYT2x-trbo47l960sXQki1smzdRaYu1ST5hoiAC9GN94DAQODjRSGjYYJpb_CaMe8suVWF8jRsIYG4qaJ5aZ2B8okFeeds3h2ZilQ=w1200',
-    alt: 'Inside The Fika Spot Cafe in Jagatpura, Jaipur — warm seating and cozy ambience',
+      'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=85',
+    alt: 'Warmly lit café interior and comfortable seating ready for guests',
     captionTitle: 'Always a seat for you.',
     captionSubtitle: 'Open daily, 11:00 AM – 11:00 PM.',
     objectPosition: 'center center',
@@ -162,8 +162,7 @@ export const FIKA_MOODS: FikaMood[] = [
     sip: 'Mint & Citrus Cooler',
     pairing: 'Toasted Café Sandwich',
     corner: 'Warmly lit evening lounge table',
-    image:
-      'https://lh3.googleusercontent.com/B44pEgYT2x-trbo47l960sXQki1smzdRaYu1ST5hoiAC9GN94DAQODjRSGjYYJpb_CaMe8suVWF8jRsIYG4qaJ5aZ2B8okFeeds3h2ZilQ=w1000',
+    image: '/images/fika/fika-evening.jpg',
     alt: 'Warmly lit evening atmosphere inside The Fika Spot Cafe',
   },
 ];
@@ -216,7 +215,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Hot Coffee',
     description:
       'Velvety steamed milk poured over a balanced double espresso shot.',
-    priceLabel: 'Menu Price',
+    priceLabel: '₹169',
     tag: 'Freshly Brewed',
     image:
       'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80',
@@ -228,7 +227,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Cold Coffee',
     description:
       'Slow-steeped chilled espresso blended smooth with milk and ice.',
-    priceLabel: 'Menu Price',
+    priceLabel: '₹189',
     tag: 'House Favourite',
     image:
       'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80',
@@ -240,7 +239,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Tea',
     description:
       'Slow-simmered black tea infused with cardamom, ginger, and warm spices.',
-    priceLabel: 'Menu Price',
+    priceLabel: '₹129',
     tag: 'Vegetarian',
     image:
       'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=700&q=80',
@@ -252,7 +251,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Beverages',
     description:
       'Refreshing house cooler muddled with garden mint and bright citrus.',
-    priceLabel: 'Menu Price',
+    priceLabel: '₹149',
     tag: 'Refreshing',
     image:
       'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80',
@@ -264,7 +263,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Snacks',
     description:
       'Flaky golden bakes and toasted café sandwiches made fresh to order.',
-    priceLabel: 'Menu Price',
+    priceLabel: '₹219',
     tag: 'Vegetarian',
     image:
       'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80',
@@ -276,7 +275,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Desserts',
     description:
       'Rich dark chocolate slice with a soft center, ideal beside espresso.',
-    priceLabel: 'Menu Price',
+    priceLabel: '₹229',
     tag: 'Vegetarian',
     image:
       'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80',

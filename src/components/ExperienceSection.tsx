@@ -1,10 +1,12 @@
 import { ArrowRight } from 'lucide-react';
 import { AmbientRibbons } from './AmbientRibbons';
+import { AmbientVideoBackdrop } from './AmbientVideoBackdrop';
 import { Card3DReveal, KineticHeading, TiltCard } from './MotionPrimitives';
 
 export function ExperienceSection() {
   return (
     <section className="relative overflow-hidden bg-[#5A3828] py-20 text-[#FBF9F4] sm:py-24 lg:py-28">
+      <AmbientVideoBackdrop variant="dark" startIndex={2} />
       <AmbientRibbons variant="dark" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -19,8 +21,8 @@ export function ExperienceSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {/* Card 1: Prominent Photo Card with 3D Swing-In + Tilt */}
-          <Card3DReveal delay={0.05} angle={32}>
+          {/* Card 1: Prominent Photo Card with 3D Travel + Swing-In */}
+          <Card3DReveal delay={0.05} angle={42} offsetX={-120}>
             <TiltCard maxTilt={5.5} className="h-full rounded-2xl">
               <div className="group relative flex min-h-[340px] h-full flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-[#42291F] p-6 shadow-[0_20px_48px_rgba(30,17,12,0.3)]">
                 <img
@@ -51,7 +53,7 @@ export function ExperienceSection() {
           </Card3DReveal>
 
           {/* Card 2: Everyday Favourites */}
-          <Card3DReveal delay={0.14} angle={28}>
+          <Card3DReveal delay={0.14} angle={36} offsetX={90}>
             <TiltCard maxTilt={5} className="h-full rounded-2xl">
               <div className="flex h-full min-h-[340px] flex-col justify-between rounded-2xl border border-white/12 bg-white/[0.08] p-6 shadow-[0_18px_40px_rgba(30,17,12,0.2)] transition-colors duration-300 hover:border-[#EFE3D6]/30 hover:bg-white/[0.12]">
                 <div>
@@ -82,7 +84,7 @@ export function ExperienceSection() {
           </Card3DReveal>
 
           {/* Card 3: Something Sweet */}
-          <Card3DReveal delay={0.22} angle={24}>
+          <Card3DReveal delay={0.22} angle={-42} offsetX={140}>
             <TiltCard maxTilt={5} className="h-full rounded-2xl">
               <div className="flex h-full min-h-[340px] flex-col justify-between rounded-2xl border border-white/12 bg-white/[0.08] p-6 shadow-[0_18px_40px_rgba(30,17,12,0.2)] transition-colors duration-300 hover:border-[#EFE3D6]/30 hover:bg-white/[0.12]">
                 <div>

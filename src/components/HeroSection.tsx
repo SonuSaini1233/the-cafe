@@ -3,6 +3,7 @@ import { ArrowRight, Clock, MapPin } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CAFE_INFO, HERO_SLIDES } from '../data/cafeData';
 import { AmbientRibbons } from './AmbientRibbons';
+import { AmbientVideoBackdrop } from './AmbientVideoBackdrop';
 import { Card3DReveal, KineticHeading, TiltCard } from './MotionPrimitives';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -25,21 +26,22 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#FBF9F4] pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28"
+      className="relative overflow-hidden bg-[#42291F] pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28"
     >
-      <AmbientRibbons variant="light" className="opacity-70" />
+      <AmbientVideoBackdrop variant="dark" startIndex={0} />
+      <AmbientRibbons variant="dark" className="opacity-70" />
 
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {/* Left Column */}
+        {/* Left Column (transparent, no box) */}
         <div className="lg:col-span-6">
           <motion.div
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: EASE }}
-            className="inline-flex items-center gap-2 rounded-full border border-[#EFE3D6] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5A3828] shadow-[0_2px_10px_rgba(66,41,31,0.03)]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#EFE3D6]/30 bg-[#42291F]/55 px-3.5 py-1.5 text-xs font-medium text-[#FBF9F4] backdrop-blur-xs"
           >
             <span
-              className="h-1.5 w-1.5 rounded-full bg-[#5A3828]"
+              className="h-1.5 w-1.5 rounded-full bg-[#EFE3D6]"
               aria-hidden="true"
             />
             <span>Your neighbourhood coffee escape</span>
@@ -49,14 +51,14 @@ export function HeroSection() {
             as="h1"
             text="Your Daily Dose of Coffee & Happiness"
             delay={0.05}
-            className="mt-6 font-editorial text-4xl leading-[1.12] font-semibold tracking-tight text-[#42291F] sm:text-5xl lg:text-[3.35rem]"
+            className="mt-6 font-editorial text-4xl leading-[1.12] font-semibold tracking-tight text-[#FBF9F4] drop-shadow-[0_2px_12px_rgba(30,17,12,0.35)] sm:text-5xl lg:text-[3.35rem]"
           />
 
           <motion.p
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.25, ease: EASE }}
-            className="mt-5 max-w-lg text-base leading-relaxed text-[#947965] sm:text-[17px]"
+            className="mt-5 max-w-lg text-base leading-relaxed text-[#EFE3D6] drop-shadow-[0_1px_8px_rgba(30,17,12,0.35)] sm:text-[17px]"
           >
             Slow mornings, familiar faces and coffee made with care. Find your
             little pause in the heart of the neighbourhood.
@@ -70,7 +72,7 @@ export function HeroSection() {
           >
             <a
               href="#menu"
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#5A3828] px-6 py-3 text-sm font-medium text-white shadow-[0_8px_20px_rgba(90,56,40,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#42291F]"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#FBF9F4] px-6 py-3 text-sm font-semibold text-[#42291F] shadow-[0_8px_24px_rgba(30,17,12,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EFE3D6]"
             >
               <span>Explore Our Menu</span>
               <ArrowRight
@@ -80,7 +82,7 @@ export function HeroSection() {
             </a>
             <a
               href="#reserve"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#EFE3D6] bg-white px-6 py-3 text-sm font-medium text-[#42291F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#947965]/40 hover:bg-[#F8F0E7]"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#EFE3D6]/45 bg-[#42291F]/45 px-6 py-3 text-sm font-medium text-[#FBF9F4] backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#42291F]/70"
             >
               Book a Table
             </a>
@@ -91,27 +93,27 @@ export function HeroSection() {
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.42, ease: EASE }}
-            className="mt-10 grid max-w-md grid-cols-1 gap-4 border-t border-[#EFE3D6] pt-6 sm:grid-cols-2"
+            className="mt-10 grid max-w-md grid-cols-1 gap-4 border-t border-[#EFE3D6]/25 pt-6 sm:grid-cols-2"
           >
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F8F0E7] text-[#5A3828]">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FBF9F4]/15 text-[#EFE3D6]">
                 <Clock className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-semibold text-[#42291F]">Open daily</p>
-                <p className="text-xs text-[#947965]">{CAFE_INFO.hours}</p>
+                <p className="text-xs font-semibold text-[#FBF9F4]">Open daily</p>
+                <p className="text-xs font-medium text-[#EFE3D6]/90">{CAFE_INFO.hours}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F8F0E7] text-[#5A3828]">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FBF9F4]/15 text-[#EFE3D6]">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-semibold text-[#42291F]">
+                <p className="text-xs font-semibold text-[#FBF9F4]">
                   {CAFE_INFO.neighborhood}
                 </p>
-                <p className="text-xs text-[#947965]">
+                <p className="text-xs font-medium text-[#EFE3D6]/90">
                   {CAFE_INFO.ratingSummary}
                 </p>
               </div>
