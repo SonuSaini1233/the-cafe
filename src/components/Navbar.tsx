@@ -27,10 +27,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-300 ${
+      className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[#EFE3D6] bg-[#FBF9F4]/95 backdrop-blur-sm shadow-[0_2px_16px_rgba(66,41,31,0.04)]'
-          : 'border-b border-transparent bg-[#FBF9F4]/85'
+          ? 'border-b border-[#EFE3D6] bg-[#FBF9F4]/98 backdrop-blur-sm shadow-[0_2px_18px_rgba(66,41,31,0.06)]'
+          : 'border-b border-[#EFE3D6]/70 bg-[#FBF9F4]/95 backdrop-blur-xs'
       }`}
     >
       <a
@@ -47,7 +47,7 @@ export function Navbar() {
         {/* Left: Brand */}
         <a
           href="#home"
-          className="group flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-[#5A3828]"
+          className="group flex items-center gap-2.5 rounded-lg py-1"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#5A3828] text-[#FBF9F4] transition-transform duration-300 group-hover:scale-105">
             <Coffee className="h-4 w-4" aria-hidden="true" />
@@ -115,7 +115,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-[#EFE3D6] bg-[#FBF9F4] md:hidden"
+            className="overflow-hidden border-t border-[#EFE3D6] bg-[#FBF9F4] text-[#42291F] md:hidden"
           >
             <div className="mx-auto max-w-6xl space-y-2 px-4 py-4 sm:px-6">
               <ul className="space-y-1">
